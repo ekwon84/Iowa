@@ -1,6 +1,7 @@
 -- Question: are smaller bottles growing faster than larger ones, and how much more do they cost per liter?
 -- Method: yearly orders grouped into bottle-size bands.
 -- Assumptions: bands use bottle_volume_ml, the size of one bottle. Rows with no size or a size of zero are shown as 'Unknown'.
+--   bottle_volume_ml may not reflect multi-packs, so liters for minis may be too low (see query 11).
 --   Sales are store orders from the state wholesaler, not consumer purchases.
 WITH sized AS (
   SELECT EXTRACT(YEAR FROM date) AS yr,

@@ -2,7 +2,7 @@
 
 An exploratory SQL project on how liquor sales in Iowa shifted between store channels, and why dollars per liter rose. It also records the workflow: how each result raised the next question, and how review changed the conclusions.
 
-**Status:** This is a SQL project. The analysis and its reviews are done. A Tableau dashboard plan is parked on the `tableau` branch and is not part of this version.
+**Status:** This is a SQL project. Findings on dollars per liter and liters are **under review** (see the note under Key findings); findings on dollar sales, channel shares and 750ml tiers are not affected. A Tableau dashboard plan is parked on the `tableau` branch and is not part of this version.
 
 ## Question
 
@@ -69,7 +69,7 @@ The first check covered only the 500 largest names. Query 09 then listed all 3,0
 
 **Overall.** From 2016 to 2025, sales rose 42% and liters rose 9%. Dollars per liter went from $14.75 to $19.15.
 
-> **Under check:** minis (100ml or less) may be recorded with too few liters from 2019 on. If so, the rise in dollars per liter and the bottle-size effect are overstated, and liters are understated. Query 11 tests this.
+> **Under review:** minis (100ml or less) may be multi-packs recorded as one bottle from 2019 on. That would overstate dollars per liter and understate liters. It affects the figures above, the price vs mix split and its timing, and every liters figure by channel. Without minis, dollars per liter rose 21%, from $14.75 to $17.88. Query 11 tests this.
 
 **Price vs mix**
 - Same-item price accounted for about 25% of the 2016-2025 rise in dollars per liter. Shifts among continuing items and sizes accounted for 38%, and the net effect of items entering and leaving for 37%.
@@ -98,15 +98,16 @@ The first check covered only the 500 largest names. Query 09 then listed all 3,0
 - **Store counts.** These are store numbers that ordered during the year. A site that changed owner may appear under two numbers.
 - **LFL.** LFL stores ordered in all 12 months of both years. The set changes each year and excludes closing stores, so chained LFL is not a fixed panel.
 - **Price tiers.** Query 04 covers 750ml bottles only. Tiers hold equal numbers of items, not equal volume.
+- **Minis.** Bottles of 100ml or less may be multi-packs recorded as one bottle. This would understate liters and overstate dollars per liter, mainly from 2019.
 - **New items.** An item is an item number plus bottle size, so a relisted product counts as new. Entry counts only in an item's first year.
 - **2025 data.** Orders run through December 31 with no obvious year-end gap, but completeness is unverified. November liters were 11.8% below November 2024.
 
 ## How to reproduce
 
 1. Open the BigQuery console with a Google Cloud project selected.
-2. Run each file in `sql/`, from `02` to `09`. Check the estimated bytes before each run.
+2. Run each file in `sql/`, from `02` to `11`. Check the estimated bytes before each run.
 3. Export each result as CSV to `results/`, using the same file name as the query.
-4. Check that total sales and liters by year agree across 03, 06 and 08.
+4. Check that total sales and liters by year agree across 03, 06, 08 and 10.
 
 Results may differ if the public table has been updated. TODO: record the date the queries were run.
 
