@@ -114,7 +114,7 @@ Not reproducible: `01a_channel_by_year.csv` and `01b_top_stores.csv`. Their SQL 
 
 | Path | Contents |
 |---|---|
-| [`sql/`](sql/) | Queries 02-09, one question per file. 09 is a store-name list for testing the channel rules |
+| [`sql/`](sql/) | Queries 02-10, one question per file. 09 is a store-name list for testing the channel rules. 10 (bottle sizes) has not been run yet and has no results |
 | [`results/`](results/) | CSV exports from BigQuery |
 | [`reviews/`](reviews/) | Condensed review notes; the later file replaces the earlier one where they differ |
 | [`.claude/agents/`](.claude/agents/) | Agent role definitions |
