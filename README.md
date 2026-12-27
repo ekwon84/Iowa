@@ -1,1 +1,121 @@
-# Iowa
+# Iowa Liquor Sales: Channel Strategy, 2016-2025
+
+An exploratory SQL project on how liquor sales in Iowa shifted between store channels, and why dollars per liter rose. It also records the workflow: how each result raised the next question, and how review changed the conclusions.
+
+**Status:** SQL analysis, two review rounds and the dashboard plan are done. The Tableau dashboard is not built yet.
+
+## Question
+
+The starting point was deliberately open: slice the data by channel until something interesting appears. Three questions came out of that:
+
+1. Did dollars per liter rise because of higher prices or a different product mix?
+2. Which channels grew by adding stores, and which grew like-for-like (LFL)?
+3. How is Hy-Vee, the largest name in the grocery channel, performing?
+
+## Data source
+
+- Table: `bigquery-public-data.iowa_liquor_sales.sales` (BigQuery public dataset)
+- Window: 2016-01-01 to 2025-12-31
+
+**The data records store orders from the state wholesaler, not consumer purchases.** Prices are what stores pay, not shelf prices. All dollars are nominal.
+
+## Workflow
+
+### Who did what
+
+- **The author** set and steered the questions, challenged early readings, ran every query in the BigQuery console and exported the results.
+- **Claude Code** helped write queries 02-08 and tested them on synthetic data in DuckDB before each BigQuery run. Its working environment had no BigQuery project.
+- **A separate Claude Code reviewer agent** checked claims against the exported CSVs. It had no BigQuery access, so it could not rerun queries on the source data.
+
+Four agent roles were defined: [analyst](.claude/agents/analyst.md), [reviewer](.claude/agents/reviewer.md), [designer](.claude/agents/designer.md) and [writer](.claude/agents/writer.md). In practice, queries 02-08 were written in the main Claude Code session, not by the analyst agent.
+
+The loop for queries 02-08 was: question, SQL, synthetic test, BigQuery run by the author, CSV export. Review followed in two rounds.
+
+### How each question led to the next query
+
+| Step | Question | Work | What came back | What it led to |
+|---|---|---|---|---|
+| 1 | What stands out by channel? | Two exploratory queries, 01a and 01b | Sales rose much faster than liters; grocery lost share; convenience grew | The first reading was "growth came mostly from dollars per liter" |
+| 2 | Was that inflation or a move to pricier products, and how much of each? (raised by the author) | [02](sql/02_price_vs_mix.sql): year-over-year Tornqvist price index | Same-item price explained about a quarter of the rise over the full period | Mix mattered more, but the query could not say what kind of mix |
+| 3 | Is Hy-Vee gaining or losing? (raised by the author) | [03](sql/03_hyvee_like_for_like.sql): LFL by store group | Hy-Vee's share of sales fell | Several explanations looked plausible |
+| 4 | Do the explanations hold? | [Review round 1](reviews/2026-12-26_queries_02_03.md) | Arithmetic passed; three explanations were rejected | Direct tests in queries 04-07 |
+| 5 | Did stores move to pricier products? | [04](sql/04_premium_tiers.sql): fixed 2019 price tiers. [05](sql/05_new_vs_dropped_items.sql): new vs dropped items | A move out of the cheapest tier, mostly into the middle | A more specific claim than "premiumization" |
+| 6 | Does one very large store distort Hy-Vee? Is the data sound? | [06](sql/06_hyvee_lfl_checks.sql): Hy-Vee without store #3 BDI. [07](sql/07_data_checks.sql): duplicates, renames, year-end | Hy-Vee's LFL decline was larger without that store; no duplicate invoice line IDs | Both Hy-Vee versions are reported |
+| 7 | Did channels grow through new stores or LFL? | [08](sql/08_channel_like_for_like.sql): documented channel rules, one channel per store, plus LFL | Replaced the first channel table | [Review round 2](reviews/2026-12-27_queries_04_08.md) |
+
+### Why the channel table was rebuilt
+
+The SQL behind 01a was not kept, and 01a counted 74 more stores in 2025 than the later queries. Its channel rules could not be checked, so query 08 started again with one channel per store, based on the store's latest name.
+
+The new rules were tested against the 500 store names in 01b. That test caught liquor stores with "Stop" or "Quick" in their names, and stores in the town of Spirit Lake, landing in the wrong channel. After the fixes, total sales and liters in queries 03, 06 and 08 and table 01a agreed in every year.
+
+### How review changed the conclusions
+
+| Early claim | Review outcome | What this project says now |
+|---|---|---|
+| Premiumization explains the rise in dollars per liter | Rejected: mix is a residual that includes new, dropped and relisted items | 750ml orders moved out of the cheapest tier, mostly into the middle, not into luxury |
+| Hy-Vee caused about 60% of grocery's lost share | Rejected: Hy-Vee's part of the loss matched its size | Hy-Vee food stores and other grocers lost share at the same rate |
+| Hy-Vee's problem was not weaker LFL | Rejected | Hy-Vee food stores trailed non-Hy-Vee stores on LFL sales from 2021 to 2025 |
+| Convenience growth was half expansion, half LFL | Rejected: LFL covers only part of the channel and favors larger, steadier stores | Store count more than doubled; since 2021, LFL liters fell. This is closer to the author's "growth through expansion" view |
+| Premiumization stalled | Rejected | 750ml dollars per liter levelled off after 2023, but the cheapest tier's share kept slipping |
+| Renamed stores explain the jump in "Other" in 01a | Rejected: double counting could explain up to half | 01a is not used for findings |
+
+## Key findings
+
+**Overall.** From 2016 to 2025, sales rose 42% and liters rose 9%. Dollars per liter went from $14.75 to $19.15.
+
+**Price vs mix**
+- Same-item price accounted for about 25% of the 2016-2025 rise in dollars per liter. Shifts among continuing items and sizes accounted for 38%, and the net effect of items entering and leaving for 37%.
+- Timing matters. Price accounted for 8% of the rise in 2019-2021 and 53% in 2021-2023. Only 2023 was clearly price-led.
+- In 750ml bottles, the cheapest 2019-price tier fell from 49.6% to 29.0% of liters. Among items sold in 2019, it fell from 52.1% to 36.7%.
+
+**Channels**
+- Grocery fell from 40.3% to 34.0% of sales. Hy-Vee food stores are about 71% of the channel and account for about 70% of the lost points.
+- Convenience and gas: stores +119%, sales +170%, sales per store +23%. Chained LFL sales rose 61.5% and LFL liters 11.5%, but LFL covers only 62-77% of channel sales.
+- Since 2021, convenience and gas stores rose 15% while total liters were flat. LFL liters fell 6.9%, mostly in 2025.
+- Drug: liters -63%, sales -44%, while stores went from 95 to 86. Hy-Vee drugstores are counted in Grocery.
+- In 2025, LFL sales and liters fell in every channel. November 2025 was unusually low (see Limitations).
+
+**Hy-Vee, 2021-2025**
+- LFL sales fell 9.5% at Hy-Vee food stores, or 12.1% without store #3 BDI, against 5.4% at all non-Hy-Vee stores.
+- The gap arose in 2022-2023. In 2024-2025 Hy-Vee did slightly better.
+
+## Limitations
+
+- **Orders, not consumption.** Orders can move for reasons other than consumer demand.
+- **Descriptive only.** The results show what changed, not what caused it.
+- **Inflation.** Results are nominal. TODO: compare same-item price with an official CPI series. No CPI figure is given because an official source has not been checked.
+- **Delivery apps.** Iowa allowed [third-party alcohol delivery from July 1, 2021](https://revenue.iowa.gov/bulletin/2021-07-01/third-party-delivery-alcoholic-beverages). Store orders do not show how the consumer bought, so this data cannot measure the effect.
+- **Channel rules.** Channels come from keywords in each store's latest name, not its format at the time. The rules were checked only against the top 500 store names (74% of sales). Unclassified stores are 7.0-9.4% of sales, higher in later years.
+- **Known fixes for query 08.** The `SHELL` keyword can match town names such as Shellsburg and Shell Rock, and some grocery names are not covered. TODO: fix the rules and rerun.
+- **LFL.** LFL stores ordered in all 12 months of both years. The set changes each year and excludes closing stores, so chained LFL is not a fixed panel.
+- **Price tiers.** Query 04 covers 750ml bottles only. Tiers hold equal numbers of items, not equal volume.
+- **New items.** An item is an item number plus bottle size, so a relisted product counts as new. Entry counts only in an item's first year.
+- **2025 data.** Orders run through December 31 with no obvious year-end gap, but completeness is unverified. November liters were 11.8% below November 2024.
+
+## How to reproduce
+
+1. Open the BigQuery console with a Google Cloud project selected.
+2. Run each file in `sql/`, from `02` to `08`. Check the estimated bytes before each run.
+3. Export each result as CSV to `results/`, using the same file name as the query.
+4. Check that total sales and liters by year agree across 03, 06 and 08.
+
+Results may differ if the public table has been updated. TODO: record the date the queries were run.
+
+Not reproducible: `01a_channel_by_year.csv` and `01b_top_stores.csv`. Their SQL was not kept. They remain only as exploratory inputs, and no finding relies on them. The synthetic test scripts are not included either.
+
+## Repository map
+
+| Path | Contents |
+|---|---|
+| [`sql/`](sql/) | Queries 02-08, one question per file |
+| [`results/`](results/) | CSV exports from BigQuery |
+| [`reviews/`](reviews/) | Condensed review notes; the later file replaces the earlier one where they differ |
+| [`tableau/`](tableau/) | Dashboard plan |
+| [`.claude/agents/`](.claude/agents/) | Agent role definitions |
+| [`SKILL.md`](SKILL.md) | Reusable version of this workflow |
+
+## Tableau
+
+- Layout plan: [`tableau/layout.md`](tableau/layout.md)
+- Dashboard: TODO, add the link once built
