@@ -87,7 +87,7 @@ The new rules were tested against the 500 store names in 01b. That test caught l
 - **Inflation.** Results are nominal. TODO: compare same-item price with an official CPI series. No CPI figure is given because an official source has not been checked.
 - **Delivery apps.** Iowa allowed [third-party alcohol delivery from July 1, 2021](https://revenue.iowa.gov/bulletin/2021-07-01/third-party-delivery-alcoholic-beverages). Store orders do not show how the consumer bought, so this data cannot measure the effect.
 - **Channel rules.** Channels come from keywords in each store's latest name, not its format at the time. The rules were checked only against the top 500 store names (74% of sales). Unclassified stores are 7.0-9.4% of sales, higher in later years.
-- **Known fixes for query 08.** The `SHELL` keyword can match town names such as Shellsburg and Shell Rock, and some grocery names are not covered. TODO: fix the rules and rerun.
+- **Query 08 rerun pending.** `sql/08_channel_like_for_like.sql` now fixes town names that matched `SHELL` and classifies seven more names among the top 500. `results/08_channel_like_for_like.csv` and the channel figures above still come from the earlier rules. TODO: rerun 08, run 09 to check the rules on every store name, and update the figures.
 - **LFL.** LFL stores ordered in all 12 months of both years. The set changes each year and excludes closing stores, so chained LFL is not a fixed panel.
 - **Price tiers.** Query 04 covers 750ml bottles only. Tiers hold equal numbers of items, not equal volume.
 - **New items.** An item is an item number plus bottle size, so a relisted product counts as new. Entry counts only in an item's first year.
@@ -96,7 +96,7 @@ The new rules were tested against the 500 store names in 01b. That test caught l
 ## How to reproduce
 
 1. Open the BigQuery console with a Google Cloud project selected.
-2. Run each file in `sql/`, from `02` to `08`. Check the estimated bytes before each run.
+2. Run each file in `sql/`, from `02` to `09`. Check the estimated bytes before each run.
 3. Export each result as CSV to `results/`, using the same file name as the query.
 4. Check that total sales and liters by year agree across 03, 06 and 08.
 
@@ -108,7 +108,7 @@ Not reproducible: `01a_channel_by_year.csv` and `01b_top_stores.csv`. Their SQL 
 
 | Path | Contents |
 |---|---|
-| [`sql/`](sql/) | Queries 02-08, one question per file |
+| [`sql/`](sql/) | Queries 02-08, one question per file, and 09, a store-name list for testing the channel rules |
 | [`results/`](results/) | CSV exports from BigQuery |
 | [`reviews/`](reviews/) | Condensed review notes; the later file replaces the earlier one where they differ |
 | [`tableau/`](tableau/) | Dashboard plan |
