@@ -69,6 +69,8 @@ The first check covered only the 500 largest names. Query 09 then listed all 3,0
 
 **Overall.** From 2016 to 2025, sales rose 42% and liters rose 9%. Dollars per liter went from $14.75 to $19.15.
 
+> **Under check:** minis (100ml or less) may be recorded with too few liters from 2019 on. If so, the rise in dollars per liter and the bottle-size effect are overstated, and liters are understated. Query 11 tests this.
+
 **Price vs mix**
 - Same-item price accounted for about 25% of the 2016-2025 rise in dollars per liter. Shifts among continuing items and sizes accounted for 38%, and the net effect of items entering and leaving for 37%.
 - Timing matters. Price accounted for 8% of the rise in 2019-2021 and 53% in 2021-2023. Only 2023 was clearly price-led.
@@ -114,7 +116,7 @@ Not reproducible: `01a_channel_by_year.csv` and `01b_top_stores.csv`. Their SQL 
 
 | Path | Contents |
 |---|---|
-| [`sql/`](sql/) | Queries 02-10, one question per file. 09 is a store-name list for testing the channel rules. 10 (bottle sizes) has not been run yet and has no results |
+| [`sql/`](sql/) | Queries 02-10, one question per file. 09 is a store-name list for testing the channel rules. 10 covers bottle sizes. 11, a check on how minis are recorded, has not been run yet |
 | [`results/`](results/) | CSV exports from BigQuery |
 | [`reviews/`](reviews/) | Condensed review notes; the later file replaces the earlier one where they differ |
 | [`.claude/agents/`](.claude/agents/) | Agent role definitions |
