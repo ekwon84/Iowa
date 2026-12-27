@@ -61,6 +61,7 @@ One person or session can hold several roles, but keep the reviewer separate fro
 
 ### 8. Check the data
 - Look for duplicate line IDs, stores with several names, and gaps at the end of the last year.
+- Check that one unit means the same thing over time. A sudden jump in price per unit or per liter may be a change in how items are recorded, not a change in price.
 - Compare the last months with the same months a year earlier. Flag anything unusual beside the findings it affects.
 
 ### 9. Reconcile totals
@@ -91,6 +92,7 @@ One person or session can hold several roles, but keep the reviewer separate fro
 | Checking only the 500 largest names missed 71 stores renamed Maverik | Test rules on every store before publishing |
 | "Premiumization explains the rise" rested on a residual | Test the explanation directly |
 | A chain was blamed for a share loss that matched its size | Compare a segment's part of the loss with its part of the total |
+| Mini bottles went from about $16 to $75 per recorded liter, probably because multi-packs were recorded as one bottle | Check price per unit by size and year before splitting price from mix |
 | "Half expansion, half LFL" ignored incomplete coverage | Check LFL coverage before splitting growth |
 
 ## Final checklist
