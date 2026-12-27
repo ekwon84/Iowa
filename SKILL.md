@@ -47,7 +47,9 @@ One person or session can hold several roles, but keep the reviewer separate fro
 ### 6. Classify stores once
 - Give each store one channel for all years, keyed on store number, not name.
 - Put specific rules before general ones; the first match wins.
-- Test the rules against real names. Look for keywords inside town names and for words shared by two channels.
+- Test the rules against every real name, not only the largest stores. Look for chains that changed name.
+- If the latest name sets the channel, one missed rename affects every year.
+- When testing names, look for keywords inside town names and for words shared by two channels.
 - Report the unclassified share and how much of sales the check covered.
 
 ### 7. Separate expansion from like-for-like
@@ -86,6 +88,7 @@ One person or session can hold several roles, but keep the reviewer separate fro
 | The SQL for the first channel table was not kept, so its rules could not be checked | Keep every query's SQL |
 | That table counted 74 more stores in the last year than later queries | Reconcile store counts as well as sales |
 | "Stop", "Quick" and "Spirit Lake" sent stores to the wrong channel | Test keyword rules on real names |
+| Checking only the 500 largest names missed 71 stores renamed Maverik | Test rules on every store before publishing |
 | "Premiumization explains the rise" rested on a residual | Test the explanation directly |
 | A chain was blamed for a share loss that matched its size | Compare a segment's part of the loss with its part of the total |
 | "Half expansion, half LFL" ignored incomplete coverage | Check LFL coverage before splitting growth |

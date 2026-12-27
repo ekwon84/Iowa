@@ -2,7 +2,7 @@
 -- Method: each store gets ONE channel for all years, from its most recent name, so renames cannot double count it.
 --   LFL compares only stores that ordered in all 12 months of both the current and prior year.
 -- Assumptions: channels come from name keywords, first match wins. Names that match nothing are 'Unclassified'.
---   Kum & Go stores were renamed Maverik or sold to Mega Saver from 2025; all three names count as Convenience & gas.
+--   News reports say Kum & Go stores were renamed Maverik or sold to Mega Saver from 2025; all three names count as Convenience & gas.
 --   Distilleries, casinos, hotels and delivery warehouses (GoPuff, DashMart) are left Unclassified.
 --   Hy-Vee Wine & Spirits stores count as Liquor & tobacco because that is their format.
 --   Sales are store orders from the state wholesaler, not consumer purchases.
