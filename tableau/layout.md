@@ -3,6 +3,8 @@
 One lead chart and four supporting charts on one page, for Tableau Public. You build it; this file gives every setting.
 All claims use wording or numbers passed in `reviews/2026-12-26_queries_02_03.md` and `reviews/2026-12-27_queries_04_08.md`. Where they differ, the later file wins.
 
+> **Hold the lead chart's second number, charts C and D, and the Hy-Vee callout.** Query 08 is being rerun with corrected channel rules, so their numbers, titles and checklist values will change. The lead line and charts A and B are not affected.
+
 **Headline:** The average liter Iowa stores buy costs 30% more than in 2016, and convenience stores have nearly doubled their share of sales
 
 **Subhead:** Same-item prices account for about a quarter of the rise. The rest is a change in which items and bottle sizes stores order.

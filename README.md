@@ -86,8 +86,8 @@ The new rules were tested against the 500 store names in 01b. That test caught l
 - **Descriptive only.** The results show what changed, not what caused it.
 - **Inflation.** Results are nominal. TODO: compare same-item price with an official CPI series. No CPI figure is given because an official source has not been checked.
 - **Delivery apps.** Iowa allowed [third-party alcohol delivery from July 1, 2021](https://revenue.iowa.gov/bulletin/2021-07-01/third-party-delivery-alcoholic-beverages). Store orders do not show how the consumer bought, so this data cannot measure the effect.
-- **Channel rules.** Channels come from keywords in each store's latest name, not its format at the time. The rules were checked only against the top 500 store names (74% of sales). Unclassified stores are 7.0-9.4% of sales, higher in later years.
-- **Query 08 rerun pending.** `sql/08_channel_like_for_like.sql` now fixes town names that matched `SHELL` and classifies seven more names among the top 500. `results/08_channel_like_for_like.csv` and the channel figures above still come from the earlier rules. TODO: rerun 08, run 09 to check the rules on every store name, and update the figures.
+- **Channel rules.** Channels come from keywords in each store's latest name, not its format at the time. The rules behind the current figures were checked only against the top 500 store names (74% of sales). Unclassified stores are 7.0-9.4% of sales, higher in later years.
+- **Query 08 rerun pending.** Query 09 listed all 3,080 stores and showed that the first rules missed 71 stores now named Maverik, formerly Kum & Go, plus smaller chains. Because a store's latest name sets its channel for every year, convenience was understated in all years. `sql/08_channel_like_for_like.sql` is fixed, but `results/08_channel_like_for_like.csv` and the channel figures above still use the first rules. TODO: rerun 08, update the figures and review them again.
 - **LFL.** LFL stores ordered in all 12 months of both years. The set changes each year and excludes closing stores, so chained LFL is not a fixed panel.
 - **Price tiers.** Query 04 covers 750ml bottles only. Tiers hold equal numbers of items, not equal volume.
 - **New items.** An item is an item number plus bottle size, so a relisted product counts as new. Entry counts only in an item's first year.
@@ -118,4 +118,5 @@ Not reproducible: `01a_channel_by_year.csv` and `01b_top_stores.csv`. Their SQL 
 ## Tableau
 
 - Layout plan: [`tableau/layout.md`](tableau/layout.md)
+- [Preview of the plan](tableau/preview.png), with channel charts marked provisional
 - Dashboard: TODO, add the link once built
